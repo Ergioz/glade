@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#162a1f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Glade: uno spazio calmo e privato per pensieri, piccoli passi e ricordi di sollievo." />
+  <title>Glade</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Prata&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-main">
+        <h1 id="greeting" class="display-title">Buona sera</h1>
+        <p class="date-line" id="today-date"></p>
+      </div>
+      <span class="provenance-note" title="Tutti i dati restano solo su questo dispositivo">Solo su questo telefono</span>
+    </header>
+
+    <nav class="top-nav" aria-label="Navigazione">
+      <button type="button" class="nav-btn active" data-tab="oggi">Oggi</button>
+      <button type="button" class="nav-btn" data-tab="diario">Diario</button>
+      <button type="button" class="nav-btn" data-tab="esporta">Esporta</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: OGGI -->
+      <section id="view-oggi" class="view active" aria-label="Oggi">
+        <!-- Scheda Ricordo su carta crema (una sola banda crema nella schermata) -->
+        <aside id="memory-spotlight" class="cream-band hidden" aria-label="Un tuo ricordo">
+          <div class="cream-band-head">
+            <span class="cream-label">Un tuo ricordo</span>
+            <button type="button" class="btn-cream-ghost" id="btn-next-memory">Un altro</button>
+          </div>
+          <p id="memory-spotlight-text" class="cream-quote"></p>
+          <p id="memory-spotlight-meta" class="cream-meta"></p>
+        </aside>
+
+        <!-- Signature: foglio di scrittura libera sotto la linea chartreuse -->
+        <section class="notebook-sheet" aria-label="Pagina libera">
+          <div class="sheet-header">
+            <h2 class="sheet-heading">Scrivi quello che senti adesso</h2>
+            <button type="button" class="btn-mic hidden" id="btn-free-mic">Detta</button>
+          </div>
+          <textarea
+            id="free-text"
+            class="textarea-input free-textarea"
+            placeholder="Un pensiero sulla vita, una frase sentita in una canzone, uno sfogo, un ricordo..."
+          ></textarea>
+          <div class="chip-group" id="free-categories"></div>
+          <div class="sheet-footer">
+            <label class="checkbox-row compact">
+              <input type="checkbox" id="free-remember" />
+              <span>Ripescalo quando sono giù</span>
+            </label>
+            <button type="button" class="btn btn--primary" id="btn-free-save">Salva nota</button>
+          </div>
+        </section>
+
+        <!-- Momenti rapidi: indice a righe sottili -->
+        <section class="index-section" aria-label="Momenti rapidi">
+          <h2 class="section-heading">Momenti al volo</h2>
+          <div class="ruled-list">
+            <button type="button" class="ruled-row" data-open-form="difficile">
+              <span class="row-title">Momento difficile o impulso</span>
+              <span class="row-meta">Pausa di 60 secondi e sfogo libero</span>
+            </button>
+
+            <button type="button" class="ruled-row" data-open-form="bello">
+              <span class="row-title">Sollievo o momento bello</span>
+              <span class="row-meta">Salva un ricordo da ritrovare nei giorni no</span>
+            </button>
+
+            <button type="button" class="ruled-row" data-open-form="pensiero">
+              <span class="row-title">Pensiero o citazione</span>
+              <span class="row-meta">Ordina per categoria o creane di nuove</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Check-in leggeri: indice a righe sottili -->
+        <section class="index-section" aria-label="Check-in della giornata">
+          <h2 class="section-heading">Ritmo della giornata</h2>
+          <div class="ruled-list">
+            <button type="button" class="ruled-row" data-open-form="mattina" id="card-mattina">
+              <div class="row-head">
+                <span class="row-title">Inizio giornata</span>
+                <span class="row-status" id="status-mattina">Libero</span>
+              </div>
+              <span class="row-meta">Come parti oggi, energia e una cosa che ti farebbe bene</span>
+            </button>
+
+            <button type="button" class="ruled-row" data-open-form="pomeriggio" id="card-pomeriggio">
+              <div class="row-head">
+                <span class="row-title">Metà giornata</span>
+                <span class="row-status" id="status-pomeriggio">Libero</span>
+              </div>
+              <span class="row-meta">Come sta andando, umore o qualcuno da sentire</span>
+            </button>
+
+            <button type="button" class="ruled-row" data-open-form="sera" id="card-sera">
+              <div class="row-head">
+                <span class="row-title">Sera e notte</span>
+                <span class="row-status" id="status-sera">Valida fino alle 05:00</span>
+              </div>
+              <span class="row-meta">Chiudi la giornata con calma, anche dopo mezzanotte</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- TAB 2: DIARIO -->
+      <section id="view-diario" class="view" aria-label="Diario">
+        <div class="filter-row" id="diario-filters">
+          <button type="button" class="chip active" data-filter="all">Tutto</button>
+          <button type="button" class="chip" data-filter="pensiero">Pensieri</button>
+          <button type="button" class="chip" data-filter="bello">Sollievo</button>
+          <button type="button" class="chip" data-filter="difficile">Difficili</button>
+          <button type="button" class="chip" data-filter="checkin">Check-in</button>
+        </div>
+        <div class="filter-row hidden" id="diario-category-filters"></div>
+        <div id="diario-list" class="diario-list"></div>
+      </section>
+
+      <!-- TAB 3: ESPORTA -->
+      <section id="view-esporta" class="view" aria-label="Esporta">
+        <div class="export-intro">
+          <h2 class="sheet-heading">Il tuo archivio privato</h2>
+          <p class="body-muted">
+            Ogni pagina resta salvata solo nella memoria locale di questo telefono: nessuno può leggerla.
+            Puoi fare un backup o esportare il diario quando vuoi.
+          </p>
+        </div>
+
+        <div class="export-controls">
+          <label class="field-label" for="export-range">Periodo</label>
+          <select id="export-range" class="select-input">
+            <option value="7">Ultimi 7 giorni</option>
+            <option value="14">Ultimi 14 giorni</option>
+            <option value="all">Tutto lo storico</option>
+          </select>
+
+          <div class="export-stats" id="export-stats"></div>
+
+          <div class="export-actions">
+            <button type="button" class="btn btn--primary hidden" id="btn-share-md">Condividi diario</button>
+            <button type="button" class="btn btn--primary" id="btn-copy-md">Copia Markdown</button>
+            <button type="button" class="btn btn--secondary" id="btn-download-md">Scarica file .md</button>
+            <button type="button" class="btn btn--secondary" id="btn-download-json">Scarica backup .json</button>
+            <button type="button" class="btn btn--secondary" id="btn-import-json">Ripristina backup .json</button>
+            <input type="file" id="input-import-json" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL SHEET -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Titolo</h2>
+        <button type="button" class="btn-close" id="btn-close-modal" aria-label="Chiudi">Chiudi</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

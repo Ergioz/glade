@@ -1,0 +1,19 @@
+{
+  "name": "Glade",
+  "short_name": "Glade",
+  "description": "Uno spazio calmo e privato per pensieri, piccoli passi e ricordi di sollievo.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#162a1f",
+  "theme_color": "#162a1f",
+  "orientation": "portrait",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
